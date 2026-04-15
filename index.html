@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Invitación de Boda</title>
+
+<style>
+body {
+  font-family: 'Times New Roman', Times, serif, sans-serif;
+  text-align: center;
+  background: #f5f5f5;
+  padding: 50px;
+}
+
+.container {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  max-width: 400px;
+  margin: auto;
+  box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+}
+
+input {
+  padding: 10px;
+  width: 80%;
+  margin-top: 10px;
+}
+
+button {
+  padding: 10px 20px;
+  margin-top: 15px;
+  background: black;
+  color: rgb(255, 255, 255);
+  border: none;
+  cursor: pointer;
+}
+
+#resultado {
+  margin-top: 40px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>"Sean bienvenidos a celebrar el inicio de nuestra historia eterna"</h2>
+  <h2>A & K</h2>
+  <p>Ingresa tu nombre</p>
+
+  <input type="text" id="pin" placeholder="Ej: marialopez">
+  <br>
+  <button onclick="buscar()">Ver invitación</button>
+
+  <div id="resultado"></div>
+</div>
+
+<script>
+const invitados = [
+  { 
+    nombre: "Roberto Cabezas & Melchorita Cotrina", 
+    pin: "robertocabezas", 
+    mesa: 1, 
+    acompanantes: ["Jeremy Cabezas", "Andres Cabezas"] 
+  },
+  { 
+    nombre: "Sr. Gabriel Cabezas & Sra. Geraldine Asmat", 
+    pin: "gabrielcabezas", 
+    mesa: 1, 
+    acompanantes: ["Hemos preparado cada detalle con mucho cariño, por lo que esta invitación está pensada especialmente para ustedes."] 
+  },
+  { 
+    nombre: "Sr. Rafael Mendoza & Sra. Rocio Cotrina", 
+    pin: "rafaelmendoza", 
+    mesa: 2, 
+    acompanantes: ["Con fe y gratitud, hemos reservado este lugar especialmente para ustedes, nuestros queridos padrinos."] 
+  },
+  { 
+    nombre: "Sra. Zuannet Mendoza & Sr. Arthur Nicho", 
+    pin: "zuannetmendoza", 
+    mesa: 2, 
+    acompanantes: ["Hemos preparado cada detalle con mucho cariño, por lo que esta invitación está pensada especialmente para ustedes."] 
+  },
+  { 
+    nombre: "sra. Leoniza Mendoza & Sr. Jairo Juárez", 
+    pin: "leonizamendoza", 
+    mesa: 2, 
+    acompanantes: ["Hemos preparado cada detalle con mucho cariño, por lo que esta invitación está pensada especialmente para ustedes."] 
+  },
+  { 
+    nombre: "Angel Cotrina Alquizar", 
+    pin: "angelcotrina", 
+    mesa: 2, 
+    acompanantes: ["Tu presencia es un regalo invaluable para nosotros; este lugar ha sido reservado con especial cariño para ti."] 
+  },
+  { 
+    nombre: "William Nuñez & Susana Rodriguez", 
+    pin: "williamnuñez", 
+    mesa: 4, 
+    acompanantes: ["Srta. Annet Nuñez Rodriguez"] 
+  },
+  { 
+    nombre: "sra. Joanna Cabezas", 
+    pin: "joannacabezas", 
+    mesa: 4, 
+    acompanantes: ["Ariel & Adriano"] 
+  },
+  { 
+    nombre: "Señor Aaron Quiñones & Señora Milagros de Quiñonez", 
+    pin: "aaronquiquiñones", 
+    mesa: 6, 
+    acompanantes: ["Hemos preparado cada detalle con mucho cariño, por lo que esta invitación está pensada especialmente para ustedes."] 
+  },
+  { 
+    nombre: "Sr. Tino Aparcana & Sra. Isabel Cotrina", 
+    pin: "tinoaparcana", 
+    mesa: 7, 
+    acompanantes: ["Sr. Christopher Aparcana Cotrina"] 
+  },
+  { 
+    nombre: "Srta. Shirley Amaya", 
+    pin: "shirleyamaya", 
+    mesa: 7, 
+    acompanantes: ["Tu presencia es un regalo invaluable para nosotros; este lugar ha sido reservado con especial cariño para ti."] 
+  },
+  { 
+    nombre: "Srta. Angie Aparcana", 
+    pin: "angieaparcana", 
+    mesa: 7, 
+    acompanantes: ["Tu presencia es un regalo invaluable para nosotros; este lugar ha sido reservado con especial cariño para ti."] 
+  },
+  { 
+    nombre: "Sr. Aldo Cabezas & Sra. Patricia Reyes", 
+    pin: "aldocabezas", 
+    mesa: 8, 
+    acompanantes: ["Srta. Cielo Cabezas Reyes"] 
+  },
+  { 
+    nombre: "Sr. Aldo Cabezas Flores", 
+    pin: "aldocabezasflores", 
+    mesa: 8, 
+    acompanantes: ["Tu presencia es un regalo invaluable para nosotros; este lugar ha sido reservado con especial cariño para ti."] 
+  },
+  { 
+    nombre: "Sra. Paula Cabezas Medina", 
+    pin: "paulacabezas", 
+    mesa: 4, 
+    acompanantes: ["Sr. Joaquin Lopez Cabezas"] 
+  },
+  { 
+    nombre: "Sra. Laura Cotrina Alquizar", 
+    pin: "lauracotrina", 
+    mesa: 10, 
+    acompanantes: ["Tu presencia es un regalo invaluable para nosotros; este lugar ha sido reservado con especial cariño para ti."] 
+  },
+  { 
+    nombre: "Sr. Daniel Cotrina Alquizar", 
+    pin: "danielcotrina", 
+    mesa: 10, 
+    acompanantes: ["Tu presencia es un regalo invaluable para nosotros; este lugar ha sido reservado con especial cariño para ti."] 
+  },
+  { 
+    nombre: "Señora Eugenia Cabezas Medina", 
+    pin: "eugeniacabezas", 
+    mesa: 8, 
+    acompanantes: ["Scarlet Quiñones", "Israel Quiñones", "Evans"] 
+  },
+  { 
+    nombre: "Sr. Anderson Paredes & Sra. Keysi Papuico", 
+    pin: "andersonparedes", 
+    mesa: 10, 
+    acompanantes: ["Hemos preparado cada detalle con mucho cariño, por lo que esta invitación está pensada especialmente para ustedes."] 
+  },
+  { 
+    nombre: "Señora Yolanda Cotrina Alquizar", 
+    pin: "yolandacotrina", 
+    mesa: 10, 
+    acompanantes: ["Sr. Giusepe"] 
+  },
+  { 
+    nombre: "Sr. Michel Cotrina Alquizar", 
+    pin: "michelcotrina", 
+    mesa: 7, 
+    acompanantes: ["Juan Cotrina, Pedro Cotrina"] 
+  },
+  { 
+    nombre: "Señora Margarita Cotrina Alquizar", 
+    pin: "margaritacotrina", 
+    mesa: 10, 
+    acompanantes: ["Sr. Luis Diaz Cotrina"] 
+  },
+  { 
+    nombre: "Sr. José Carrillo & Sra. Dayanne Lizeth de Carrillo", 
+    pin: "josecarrillo", 
+    mesa: 12, 
+    acompanantes: ["A mis hermanos de promoción de Infantería de Marina y a sus distinguidas prometidas, será un honor contar con su presencia en este día tan importante para nosotros. Su compañía hará aún más especial este momento que marca el inicio de una nueva etapa en nuestras vidas."] 
+  },
+  { 
+    nombre: "Sr. Anghelo Loayza & Sra. Ariana de Loayza", 
+    pin: "angheloloayza", 
+    mesa: 12, 
+    acompanantes: ["A mis hermanos de promoción de Infantería de Marina y a sus distinguidas prometidas, será un honor contar con su presencia en este día tan importante para nosotros. Su compañía hará aún más especial este momento que marca el inicio de una nueva etapa en nuestras vidas."] 
+  },
+  { 
+    nombre: "Sr. Francisco Gonzales & Sra. Nicol Lopez de Gonzales", 
+    pin: "franciscogonzales", 
+    mesa: 12, 
+    acompanantes: ["A mis hermanos de promoción de Infantería de Marina y a sus distinguidas prometidas, será un honor contar con su presencia en este día tan importante para nosotros. Su compañía hará aún más especial este momento que marca el inicio de una nueva etapa en nuestras vidas."] 
+  },
+  { 
+    nombre: "Sr. Milton Cabrera & Sra. Vanessa Sanchez de Cabrera", 
+    pin: "miltoncabrera", 
+    mesa: 12, 
+    acompanantes: ["A mis hermanos de promoción de Infantería de Marina y a sus distinguidas prometidas, será un honor contar con su presencia en este día tan importante para nosotros. Su compañía hará aún más especial este momento que marca el inicio de una nueva etapa en nuestras vidas."] 
+  },
+  { 
+    nombre: "Sr. Ronald Ubillus & Srta. Ariana Cruz", 
+    pin: "ronaldubillus", 
+    mesa: 14, 
+    acompanantes: ["A mis hermanos de promoción de Infantería de Marina y a sus distinguidas prometidas, será un honor contar con su presencia en este día tan importante para nosotros. Su compañía hará aún más especial este momento que marca el inicio de una nueva etapa en nuestras vidas."] 
+  },
+  { 
+    nombre: "Señor Edwin Ubillus & Señora Elsa Cajas", 
+    pin: "edwinubillus", 
+    mesa: 14, 
+    acompanantes: ["Hemos preparado cada detalle con mucho cariño, por lo que esta invitación está pensada especialmente para ustedes"] 
+  },
+  { 
+    nombre: "Señor Marco Retuerto", 
+    pin: "marcoretuerto", 
+    mesa: 14, 
+    acompanantes: ["Tu presencia es un regalo invaluable para nosotros; este lugar ha sido reservado con especial cariño para ti."] 
+  },
+  { 
+    nombre: "Señora Elsa Vergara", 
+    pin: "elsavergara", 
+    mesa: 14, 
+    acompanantes: ["Tu presencia es un regalo invaluable para nosotros; este lugar ha sido reservado con especial cariño para ti."] 
+  },
+  { 
+    nombre: "Sr. Juan Arias & Srta. Cendy Girao", 
+    pin: "juanarias", 
+    mesa: 14, 
+    acompanantes: ["A mis hermanos de promoción de Infantería de Marina y a sus distinguidas prometidas, será un honor contar con su presencia en este día tan importante para nosotros. Su compañía hará aún más especial este momento que marca el inicio de una nueva etapa en nuestras vidas."] 
+  },
+  { 
+    nombre: "Sr. Anderson Bernachea & Srta. Frida Paredes", 
+    pin: "andersonbernachea", 
+    mesa: 15, 
+    acompanantes: ["A mis hermanos de promoción de Infantería de Marina y a sus distinguidas prometidas, será un honor contar con su presencia en este día tan importante para nosotros. Su compañía hará aún más especial este momento que marca el inicio de una nueva etapa en nuestras vidas."] 
+  },
+  { 
+    nombre: "Sr. Jairo Cabrera & Srta. Solange Torres", 
+    pin: "jairocabrera", 
+    mesa: 14, 
+    acompanantes: ["A mis hermanos de promoción de Infantería de Marina y a sus distinguidas prometidas, será un honor contar con su presencia en este día tan importante para nosotros. Su compañía hará aún más especial este momento que marca el inicio de una nueva etapa en nuestras vidas."] 
+  },
+  { 
+    nombre: "Sra. Ariana Pretel & Sr. Brandon Lama", 
+    pin: "arianapretel", 
+    mesa: 16, 
+    acompanantes: ["Hemos preparado cada detalle con mucho cariño, por lo que esta invitación está pensada especialmente para ustedes."] 
+  },
+  { 
+    nombre: "Sra. Milagros Aponte Zapata", 
+    pin: "milagrosaponte", 
+    mesa: 16, 
+    acompanantes: ["Hemos preparado cada detalle con mucho cariño, por lo que esta invitación está pensada especialmente para usted"] 
+  },
+  { 
+    nombre: "Sr. Carlos Mendiola & Sra. Karina Aponte de Mendiola", 
+    pin: "carlosmendiola", 
+    mesa: 16, 
+    acompanantes: ["Hemos preparado cada detalle con mucho cariño, por lo que esta invitación está pensada especialmente para ustedes."] 
+  },
+  { 
+    nombre: "Sr. Jhamir Barbaron Cornejo", 
+    pin: "jhamirbarbaron", 
+    mesa: 16, 
+    acompanantes: ["Sabes hermano que tu presencia en mi vida es importante y mas ahora que dare un paso especial. Y si, esta chica lo vale, por ello permiteme disfrutar de tu precencia junto a nosotros. LXXIV"] 
+  },
+  { 
+    nombre: "Señora Dorys Angeldonis Chira", 
+    pin: "dorysangeldonis", 
+    mesa: 1, 
+    acompanantes: ["Sr. Denzel Paulid Angeldonis", "Señora Rufina Chira Reto"] 
+  },
+  { 
+    nombre: "Sr. Luis Torres Rojas", 
+    pin: "luistorres", 
+    mesa: 9, 
+    acompanantes: ["Hemos preparado cada detalle con mucho cariño, por lo que esta invitación está pensada especialmente para usted."] 
+  },
+  { 
+    nombre: "Señor Adam Paulid Lequernaque", 
+    pin: "adampaulid", 
+    mesa: 1, 
+    acompanantes: ["Sr. Denzel Paulid Angeldonis"] 
+  },
+  { 
+    nombre: "Sr. Luis Quenema & Gigi Guerrero", 
+    pin: "luisquenema", 
+    mesa: 3, 
+    acompanantes: ["Srta. Briana Quenema"] 
+  },
+  { 
+    nombre: "Sr. Angello Rivera & Ana Guerrero", 
+    pin: "angellorivera", 
+    mesa: 3, 
+    acompanantes: ["Srta. Mariana Guerrero Paulid"] 
+  },
+  { 
+    nombre: "Sra. Dora Chira & Sr. Edgar", 
+    pin: "dorachira", 
+    mesa: 5, 
+    acompanantes: ["Hemos preparado cada detalle con mucho cariño, por lo que esta invitación está pensada especialmente para ustedes."] 
+  },
+  { 
+    nombre: "Sra. Carla Chang & Sr. Jhonatan Villegas", 
+    pin: "carlachang", 
+    mesa: 5, 
+    acompanantes: ["Hemos preparado cada detalle con mucho cariño, por lo que esta invitación está pensada especialmente para ustedes."] 
+  },
+  { 
+    nombre: "Sra. Jimena Chang & Sr. Kevin de la Cruz", 
+    pin: "jimenachang", 
+    mesa: 5, 
+    acompanantes: ["Hemos preparado cada detalle con mucho cariño, por lo que esta invitación está pensada especialmente para ustedes."] 
+  },
+  { 
+    nombre: "Sra. Isidora Machuca & Sr. Roger Sanchez", 
+    pin: "isidoramachuca", 
+    mesa: 5, 
+    acompanantes: ["Hemos preparado cada detalle con mucho cariño, por lo que esta invitación está pensada especialmente para ustedes."] 
+  },
+  { 
+    nombre: "Sra. Liliana Peña", 
+    pin: "lilianapeña", 
+    mesa: 6, 
+    acompanantes: ["Kathia Vilela"] 
+  },
+  { 
+    nombre: "Sr. Julio Soto & Sra. Norma", 
+    pin: "juliosoto", 
+    mesa: 6, 
+    acompanantes: ["Sr. Martin"] 
+  },
+  { 
+    nombre: "Sr. Edu Vera", 
+    pin: "eduvera", 
+    mesa: 17, 
+    acompanantes: ["Hemos preparado cada detalle con mucho cariño, por lo que esta invitación está pensada especialmente para usted."] 
+  },  
+  { 
+    nombre: "Sra. Mery hidalgo", 
+    pin: "meryhidalgo", 
+    mesa: 9, 
+    acompanantes: ["Hemos preparado cada detalle con mucho cariño, por lo que esta invitación está pensada especialmente para usted."] 
+  },  
+  { 
+    nombre: "Sra. Fabiola olivos lequernaque", 
+    pin: "fabiolaolivos", 
+    mesa: 9, 
+    acompanantes: ["Hemos preparado cada detalle con mucho cariño, por lo que esta invitación está pensada especialmente para ustedes."] 
+  },  
+  { 
+    nombre: "Sra. Karla Chiroque Meca", 
+    pin: "karlachiroque", 
+    mesa: 9, 
+    acompanantes: ["Hemos preparado cada detalle con mucho cariño, por lo que esta invitación está pensada especialmente para ustedes."] 
+  },
+  { 
+    nombre: "Sr. Jair olivos & Sra. Rebeca de Olivos", 
+    pin: "jairolivos", 
+    mesa: 9, 
+    acompanantes: ["Hemos preparado cada detalle con mucho cariño, por lo que esta invitación está pensada especialmente para ustedes."] 
+  },
+  { 
+    nombre: "Sr. Omar Huarochirano & Sra. Abigail Alfaro", 
+    pin: "omarhuarochirano", 
+    mesa:9, 
+    acompanantes: ["Hemos preparado cada detalle con mucho cariño, por lo que esta invitación está pensada especialmente para ustedes."] 
+  },
+  { 
+    nombre: "Sr. Jean & Sra. Perla Angeldonis", 
+    pin: "perlaangeldonis", 
+    mesa: 11, 
+    acompanantes: ["Hemos preparado cada detalle con mucho cariño, por lo que esta invitación está pensada especialmente para ustedes."] 
+  },
+  { 
+    nombre: "Sr. David Angeldonis & Sra. Mercedes Carrasco", 
+    pin: "davidangeldonis", 
+    mesa: 11, 
+    acompanantes: ["Hemos preparado cada detalle con mucho cariño, por lo que esta invitación está pensada especialmente para ustedes."] 
+  },
+  { 
+    nombre: "Sr. Cely Angeldnis & Sra. Norma Nores", 
+    pin: "celyangeldonis", 
+    mesa: 11, 
+    acompanantes: ["Hemos preparado cada detalle con mucho cariño, por lo que esta invitación está pensada especialmente para ustedes."] 
+  },
+  { 
+    nombre: "Sr. Percy Angeldonis & Sra. Abigail de Angeldonis", 
+    pin: "percyangeldnis", 
+    mesa: 11, 
+    acompanantes: ["Por motivos de organizacion la ceremonia y recepcion sera exclusivamente para adultos gracias."] 
+  },
+  { 
+    nombre: "Sr. Jean Pier villegas", 
+    pin: "jeanpiervillegas",  
+    mesa: 15, 
+    acompanantes: ["Hemos preparado cada detalle con mucho cariño, por lo que esta invitación está pensada especialmente para ustedes."] 
+  },
+  { 
+    nombre: "Sr. Tomas & Sra. Pierina ", 
+    pin: "tomas", 
+    mesa: 15, 
+    acompanantes: ["Hemos preparado cada detalle con mucho cariño, por lo que esta invitación está pensada especialmente para ustedes."] 
+  },
+  { 
+    nombre: "Sra. Nancy Llanos", 
+    pin: "nancyllanos", 
+    mesa: 15, 
+    acompanantes: ["Hemos preparado cada detalle con mucho cariño, por lo que esta invitación está pensada especialmente para usted."] 
+  },
+  { 
+    nombre: "Sr. Manuel Cotrina Sanchez", 
+    pin: "manuelcotrina", 
+    mesa: 2, 
+    acompanantes: ["Hemos preparado cada detalle con mucho cariño, por lo que esta invitación está pensada especialmente para usted."] 
+  },
+  { 
+    nombre: "Sr. Daniel Beltran & Sra. Karla Cruz", 
+    pin: "danielbeltran", 
+    mesa: 13, 
+    acompanantes: ["Por motivos de organizacion la ceremonia y recepcion sera exclusivamente para adultos gracias."] 
+  },
+  { 
+    nombre: "Sra. Maira Cruz", 
+    pin: "mairacruz", 
+    mesa: 13, 
+    acompanantes: ["Hemos preparado cada detalle con mucho cariño, por lo que esta invitación está pensada especialmente para usted."] 
+  },
+  { 
+    nombre: "Sr. Daniel Ardiles & Sra. Karina Ruesta", 
+    pin: "danielardiles", 
+    mesa: 13, 
+    acompanantes: ["Hemos preparado cada detalle con mucho cariño, por lo que esta invitación está pensada especialmente para ustedes."] 
+  },
+  { 
+    nombre: "Sra. Denisse Cruz & Esposo", 
+    pin: "denissecruz", 
+    mesa: 13, 
+    acompanantes: ["Hemos preparado cada detalle con mucho cariño, por lo que esta invitación está pensada especialmente para ustedes."] 
+  },
+  { 
+    nombre: "Sra. Yubiri Lequernaque", 
+    pin: "yubirilequernaque", 
+    mesa: 13, 
+    acompanantes: ["Hemos preparado cada detalle con mucho cariño, por lo que esta invitación está pensada especialmente para usted."] 
+  },
+  { 
+    nombre: "Sra. Blanca Mejia", 
+    pin: "blancamejia", 
+    mesa: 17, 
+    acompanantes: ["Hemos preparado cada detalle con mucho cariño, por lo que esta invitación está pensada especialmente para usted."] 
+  },
+  { 
+    nombre: "Sra. Ana Navarro Sulca", 
+    pin: "anatinoco", 
+    mesa: 17, 
+    acompanantes: ["Sr. Jordan Tinoco"] 
+  },
+  { 
+    nombre: "Sr. Mateo de la Haza", 
+    pin: "mateodelahaza", 
+    mesa: 6, 
+    acompanantes: ["Este pase es para un invitado."] 
+  },
+  { 
+    nombre: "Sr. David Lopez", 
+    pin: "davidlopez", 
+    mesa: 9, 
+    acompanantes: ["Hemos preparado cada detalle con mucho cariño, por lo que esta invitación está pensada especialmente para usted."] 
+  },
+  { 
+    nombre: "Sra. Amelia Hidalgo", 
+    pin: "ameliahidalgo", 
+    mesa: 17, 
+    acompanantes: ["Hemos preparado cada detalle con mucho cariño, por lo que esta invitación está pensada especialmente para usted."] 
+  },
+  { 
+    nombre: "Sr. karen Boyer", 
+    pin: "karenboyer", 
+    mesa: 17, 
+    acompanantes: ["Esta invitacion es para un invitado"] 
+  },
+  { 
+    nombre: "Sr. Ian Rodriguez", 
+    pin: "ianrodriguez", 
+    mesa: 17, 
+    acompanantes: ["Desde pequeños compartimos momentos que nunca olvidaré. Hoy quiero que estés a mi lado en el día más especial de mi vida compartiendo mas de esos momentos."] 
+  },
+  { 
+    nombre: "Sr. Marcial Blass & Sra. Julita Blass", 
+    pin: "marcialblass", 
+    mesa: 18, 
+    acompanantes: ["Hemos preparado cada detalle con mucho cariño, por lo que esta invitación está pensada especialmente para ustedes."] 
+  },
+  { 
+    nombre: "Sr. Jeampier Beltrean", 
+    pin: "jampierbeltran", 
+    mesa: 18, 
+    acompanantes: ["Desde pequeños compartimos momentos que nunca olvidaré. Hoy quiero que estés a mi lado en el día más especial de mi vida compartiendo mas de esos momentos."] 
+  },
+  { 
+    nombre: "Sr. Alain Aquije & Sra. de Aquije", 
+    pin: "alainaquije", 
+    mesa: 18, 
+    acompanantes: ["Hemos preparado cada detalle con mucho cariño, por lo que esta invitación está pensada especialmente para ustedes."] 
+  },
+  { 
+    nombre: "Sra. Danna Hidalgo", 
+    pin: "dannahidalgo", 
+    mesa: 18, 
+    acompanantes: ["Desde pequeños compartimos momentos que nunca olvidaré. Hoy quiero que estés a mi lado en el día más especial de mi vida compartiendo mas de esos momentos."] 
+  },
+  { 
+    nombre: "Sra. Leonela & Esposo", 
+    pin: "leonela", 
+    mesa: 19, 
+    acompanantes: ["Hemos preparado cada detalle con mucho cariño, por lo que esta invitación está pensada especialmente para ustedes."] 
+  },
+  { 
+    nombre: "Sr. Hierson Panta & Sra. Gabriela de Panta", 
+    pin: "hiersonpanta", 
+    mesa: 19, 
+    acompanantes: ["Hemos preparado cada detalle con mucho cariño, por lo que esta invitación está pensada especialmente para ustedes."] 
+  },
+  { 
+    nombre: "Sra. Ariana Brito & Sr. Harry Zapata", 
+    pin: "arianabrito", 
+    mesa: 16, 
+    acompanantes: ["Hemos preparado cada detalle con mucho cariño, por lo que esta invitación está pensada especialmente para ustedes."] 
+  }
+];
+
+function buscar() {
+  let pin = document.getElementById("pin").value.toLowerCase().trim();
+  let invitado = invitados.find(i => i.pin === pin);
+
+  if (invitado) {
+    document.getElementById("resultado").innerHTML =
+      `<h3>${invitado.nombre}</h3>
+       <p>Mesa: ${invitado.mesa}</p>
+       <p><strong>Acompañantes:</strong></p>
+       <ul>
+         ${invitado.acompanantes.map(nombre => `<li>${nombre}</li>`).join("")}
+       </ul>
+       <p style="color: green;">¡Será un honor contar con su presencia en este día tan especial!</p>`;
+  } else {
+    document.getElementById("resultado").innerHTML =
+      `<p style="color:red;">Nombre no encontrado</p>`;
+  }
+}
+</script>
+
+</body>
+</html>
